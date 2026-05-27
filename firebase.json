@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "p2p777",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

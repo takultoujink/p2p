@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="th">
+@font-face {
+font-family: 'Bai Jamjuree';
+src: url('./fonts/BaiJamjuree-Regular.ttf') format('truetype');
+font-weight: 400;
+font-style: normal;
+}
+
+@font-face {
+font-family: 'Bai Jamjuree';
+src: url('./fonts/BaiJamjuree-Medium.ttf') format('truetype');
+font-weight: 500;
+font-style: normal;
+}
+
+@font-face {
+font-family: 'Bai Jamjuree';
+src: url('./fonts/BaiJamjuree-SemiBold.ttf') format('truetype');
+font-weight: 600;
+font-style: normal;
+}
+
+@font-face {
+font-family: 'Bai Jamjuree';
+src: url('./fonts/BaiJamjuree-Bold.ttf') format('truetype');
+font-weight: 700;
+font-style: normal;
+}
+
+@font-face {
+font-family: 'Bai Jamjuree';
+src: url('./fonts/BaiJamjuree-Light.ttf') format('truetype');
+font-weight: 300;
+font-style: normal;
+}
+
+@font-face {
+font-family: 'Bai Jamjuree';
+src: url('./fonts/BaiJamjuree-ExtraLight.ttf') format('truetype');
+font-weight: 200;
+font-style: normal;
+}
+
+:root {
+--bg: #fdfbff;
+--bg-secondary: #f8f4ff;
+--card: #ffffff;
+--text: #2d1b4e;
+--muted: #6b5b73;
+--brand: #a78bfa;
+--brand-2: #67e8f9;
+--accent: #fb7185;
+--accent-2: #4ade80;
+--accent-3: #fbbf24;
+--radius-xl: 24px;
+--radius: 16px;
+--shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+--shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Bai Jamjuree', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto
+Sans Thai", "Noto Sans", "Liberation Sans", sans-serif;
+background: linear-gradient(135deg, var(--bg) 0%, var(--bg-secondary) 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+color: var(--text);
+}
+
+/* Pastel floating shapes */
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background:
+radial-gradient(circle at 15% 25%, var(--brand) 0%, transparent 30%),
+radial-gradient(circle at 85% 15%, var(--brand-2) 0%, transparent 25%),
+radial-gradient(circle at 30% 80%, var(--accent) 0%, transparent 20%),
+radial-gradient(circle at 80% 75%, var(--accent-2) 0%, transparent 25%),
+radial-gradient(circle at 95% 50%, var(--accent-3) 0%, transparent 15%);
+background-size: 600px 600px, 500px 500px, 550px 550px, 400px 400px, 350px 350px;
+opacity: 0.12;
+animation: floatPastel 50s ease-in-out infinite;
+z-index: -1;
+pointer-events: none;
+}
+
+@keyframes floatPastel {
+
+0%,
+100% {
+transform: translate(0, 0) rotate(0deg);
+}
+
+25% {
+transform: translate(-15px, -20px) rotate(90deg);
+}
+
+50% {
+transform: translate(10px, -15px) rotate(180deg);
+}
+
+75% {
+transform: translate(-8px, 18px) rotate(270deg);
+}
+}
+
+.login-container {
+background: var(--card);
+padding: 3rem;
+border-radius: var(--radius-xl);
+box-shadow: var(--shadow);
+width: 100%;
+max-width: 420px;
+backdrop-filter: blur(20px);
+border: 1px solid rgba(167, 139, 250, 0.1);
+position: relative;
+overflow: hidden;
+animation: float-gentle 6s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+
+0%,
+100% {
+transform: translateY(0px);
+}
+
+50% {
+transform: translateY(-10px);
+}
+}
+
+.login-container::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 4px;
+background: linear-gradient(135deg, var(--brand), var(--brand-2));
+}
+
+.login-header {
+text-align: center;
+margin-bottom: 2.5rem;
+}
+
+.logo-img-main {
+width: 100px;
+height: 100px;
+object-fit: contain;
+border-radius: var(--radius);
+box-shadow: var(--shadow-soft);
+border: 3px solid rgba(167, 139, 250, 0.2);
+margin: 0 auto 1.5rem;
+display: block;
+transition: all 0.3s ease;
+background: linear-gradient(135deg, var(--brand), var(--brand-2));
+animation: bounce-gentle 3s ease-in-out infinite;
+}
+
+.logo-img-main:hover {
+transform: scale(1.05) rotate(5deg);
+border-color: var(--brand);
+box-shadow: var(--shadow);
+}
+
+@keyframes bounce-gentle {
+
+0%,
+100% {
+transform: translateY(0px);
+}
+
+50% {
+transform: translateY(-5px);
+}
+}
+
+.login-header h1 {
+color: var(--text);
+font-size: 2.5rem;
+font-weight: 900;
+margin-bottom: 0.5rem;
+background: linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent));
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-size: 200% 200%;
+animation: rainbow-text 3s ease-in-out infinite;
+}
+
+@keyframes rainbow-text {
+
+0%,
+100% {
+background-position: 0% 50%;
+}
+
+50% {
+background-position: 100% 50%;
+}
+}
+
+.login-header p {
+color: var(--muted);
+font-size: 1.1rem;
+font-weight: 500;
+}
+
+.form-group {
+margin-bottom: 1.8rem;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 0.7rem;
+
+// Import Firebase modules
+import {
+initializeApp
+}
+
+from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+signInWithPopup,
+GoogleAuthProvider,
+onAuthStateChanged
+}
+
+from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+import {
+getFirestore,
+doc,
+getDoc,
+setDoc
+}
+
+from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+// Firebase configuration
+const firebaseConfig= {
+apiKey: "AIzaSyAmw1lDRZIxYKDblO8nhS3SR5aTVCVPJbg",
+authDomain: "takultoujink.firebaseapp.com",
+projectId: "takultoujink",
+storageBucket: "takultoujink.firebasestorage.app",
+messagingSenderId: "865462073491",
+appId: "1:865462073491:web:5985dfd8a0e91b71fa3566",
+measurementId: "G-ZVXD02VSWF"
+}
+
+;
+
+// Initialize Firebase
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+// Configure Google Auth Provider
+const googleProvider=new GoogleAuthProvider();
+googleProvider.addScope('email');
+googleProvider.addScope('profile');
+
+// Set custom parameters
+googleProvider.setCustomParameters({
+prompt: 'select_account'
+});
+
+// Show loading state
+function showLoading(element, show, originalText) {
+if (show) {
+element.innerHTML='<span>กำลังดำเนินการ...</span>';
+element.disabled=true;
+element.classList.add('loading');
+}
+
+else {
+element.innerHTML=originalText;
+element.disabled=false;
+element.classList.remove('loading');
+}
+}
+
+// Show message (error or success)
+function showMessage(message, type='error') {
+// Remove existing messages
+const existingMessages=document.querySelectorAll('.error-message, .success-message');
+existingMessages.forEach(msg=> msg.remove());
+
+// Create new message
+const messageDiv=document.createElement('div');
+messageDiv.className=type==='error' ? 'error-message': 'success-message';
+messageDiv.textContent=message;
+
+document.querySelector('.login-header').after(messageDiv);
+
+// Auto remove after 5 seconds
+setTimeout(()=> messageDiv.remove(), 5000);
+}
+
+// Save user profile to Firestore
+async function saveUserProfile(user, additionalData= {}) {
+try {
+const userRef=doc(db, 'users', user.uid);
+const userDoc=await getDoc(userRef);
+
+if ( !userDoc.exists()) {
+await setDoc(userRef, {
+uid: user.uid,
+email: user.email,
+displayName: user.displayName,
+photoURL: user.photoURL,
+provider: user.providerData[0]?.providerId || 'email',
+createdAt: new Date(),
+lastLogin: new Date(),
+...additionalData
+});
+}
+
+else {
+
+// Update last login
+await setDoc(userRef, {
+lastLogin: new Date()
+}
+
+, {
+merge: true
+});
+}
+}
+
+catch (error) {
+console.error('Error saving user profile:', error);
+}
+}
+
+// Handle successful login
+async function handleLoginSuccess(user) {
+console.log('เข้าสู่ระบบสำเร็จ:', user.email);
+
+// Save/update user profile
+await saveUserProfile(user);
+
+// ส่งข้อมูลการเข้าสู่ระบบไป Google Sheets
+try {
+console.log('Sending login data to Google Sheets...');
+
+const loginData= {
+uid: user.uid,
+email: user.email,
+displayName: user.displayName || user.email,
+provider: user.providerData[0]?.providerId || 'email',
+loginTime: new Date().toISOString(),
+userAgent: navigator.userAgent
+}
+
+;
+
+if (typeof sendUserLoginToSheets==='function') {
+const sheetsResult=await sendUserLoginToSheets(loginData, '1qemalIVHWjZ_7uTrlyTZ6I1B9MqoD6gyyv9_E5fiOmQ');
+
+if (sheetsResult.success) {
+console.log('Login data sent to Google Sheets successfully');
+}
+
+else {
+console.warn('Failed to send login data to Google Sheets:', sheetsResult.error);
+}
+}
+}
+
+catch (sheetsError) {
+console.error('Error sending login data to Google Sheets:', sheetsError);
+}
+
+showMessage(`เข้าสู่ระบบสำเร็จ ! ยินดีต้อนรับ $ {
+user.displayName || user.email
+}
+
+`, 'success');
+
+// Store user session
+sessionStorage.setItem('user', JSON.stringify({
+uid: user.uid,
+email: user.email,
+displayName: user.displayName,
+photoURL: user.photoURL
+}));
+
+// Redirect after short delay
+setTimeout(()=> {
+window.location.href='dashboard.html';
+}
+
+, 1500);
+}
+
+// Google Sign-In
+document.getElementById('googleSignIn').addEventListener('click', async function (e) {
+e.preventDefault();
+
+const originalText=this.innerHTML;
+showLoading(this, true, originalText);
+
+try {
+console.log('Starting Google Sign-In...');
+
+const result=await signInWithPopup(auth, googleProvider);
+const user=result.user;
+const credential=GoogleAuthProvider.credentialFromResult(result);
+
+console.log('Google Sign-In successful:', user.email);
+console.log('Access token:', credential?.accessToken);
+
+await handleLoginSuccess(user);
+
+}
+
+catch (error) {
+console.error('Google Sign-In Error:', error);
+
+let errorMessage='เกิดข้อผิดพลาดในการเข้าสู่ระบบด้วย Google';
+
+switch (error.code) {
+case 'auth/popup-closed-by-user': errorMessage='การเข้าสู่ระบบถูกยกเลิกโดยผู้ใช้';
+break;
+case 'auth/popup-blocked': errorMessage='กรุณาอนุญาตให้เปิด popup ในเบราว์เซอร์';
+break;
+case 'auth/cancelled-popup-request': errorMessage='การเข้าสู่ระบบถูกยกเลิก';
+break;
+case 'auth/unauthorized-domain': errorMessage='โดเมนนี้ไม่ได้รับอนุญาตสำหรับ Google Sign-In';
+break;
+case 'auth/operation-not-allowed': errorMessage='Google Sign-In ยังไม่เปิดใช้งาน กรุณาติดต่อผู้ดูแลระบบ';
+break;
+}
+
+showMessage(errorMessage);
+}
+
+finally {
+showLoading(this, false, originalText);
+}
+});
+
+// Email/Password login
+document.getElementById('loginForm').addEventListener('submit', async function (e) {
+e.preventDefault();
+
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const studentId=document.getElementById('studentIdCard').value.trim();
+
+if ( !email || !password || !studentId) {
+showMessage('กรุณากรอกข้อมูลให้ครบถ้วน');
+return;
+}
+
+const submitBtn=this.querySelector('.login-btn');
+const originalText=submitBtn.innerHTML;
+showLoading(submitBtn, true, originalText);
+
+try {
+const userCredential=await signInWithEmailAndPassword(auth, email, password);
+await handleLoginSuccess(userCredential.user);
+}
+
+catch (error) {
+console.error('Login error:', error);
+
+let errorMessage='เกิดข้อผิดพลาดในการเข้าสู่ระบบ';
+
+switch (error.code) {
+case 'auth/user-not-found': errorMessage='ไม่พบผู้ใช้นี้ในระบบ';
+break;
+case 'auth/wrong-password': errorMessage='รหัสผ่านไม่ถูกต้อง';
+break;
+case 'auth/invalid-email': errorMessage='รูปแบบอีเมลไม่ถูกต้อง';
+break;
+case 'auth/too-many-requests': errorMessage='มีการพยายามเข้าสู่ระบบมากเกินไป กรุณาลองใหม่อีกครั้ง';
+break;
+case 'auth/user-disabled': errorMessage='บัญชีนี้ถูกระงับการใช้งาน';
+break;
+}
+
+showMessage(errorMessage);
+}
+
+finally {
+showLoading(submitBtn, false, originalText);
+}
+});
+
+// Check if user is already logged in
+onAuthStateChanged(auth, (user)=> {
+if (user) {
+console.log('ผู้ใช้เข้าสู่ระบบอยู่แล้ว:', user.email);
+}
+
+else {
+console.log('ไม่มีผู้ใช้เข้าสู่ระบบ');
+}
+});
+
+// Initialize page
+window.addEventListener('load', function () {
+console.log('P2P (Plastic to Point) Login System Initialized');
+console.log('Firebase Auth:', auth);
+console.log('Google Provider configured');
+});
+</script>
+< !-- AOS Animation Library Script -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script> // Initialize AOS
+
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out-cubic',
+            once: true,
+            mirror: false,
+            offset: 50
+        });
+    </script>
+    <script src="animations.js"></script>
+    </body>
+
+</html>
